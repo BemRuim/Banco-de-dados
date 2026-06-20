@@ -13,6 +13,23 @@ public class Conta {
     }
 
 
+    public void adicionarCliente(Cliente cliente){
+        listaClientes.add(cliente);
+    }
+  
+   
+
+    public boolean verificarCliente(String clienteEscolhido){
+        for(int i = 0; i < listaClientes.size(); i++){
+            if (clienteEscolhido.equalsIgnoreCase(listaClientes.get(i).getNome())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+
     public void sacar(double valor, Cliente cliente){
         if (cliente.getSaldo() >= valor) {
             cliente.alterarSaldo(cliente.getSaldo() - valor);
